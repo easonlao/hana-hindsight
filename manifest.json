@@ -1,0 +1,61 @@
+{
+  "manifestVersion": 1,
+  "id": "hana-hindsight",
+  "name": "HanaHindsight",
+  "version": "0.1.0",
+  "description": "自动同步记忆到 Hindsight，支持多 Agent 自动识别和 auto tags",
+  "trust": "full-access",
+  "permissions": ["session.read"],
+  "activationEvents": ["onStartup"],
+  "contributes": {
+    "configuration": {
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "启用插件",
+          "default": true
+        },
+        "hindsightUrl": {
+          "type": "string",
+          "title": "Hindsight API 地址",
+          "default": "http://10.10.10.35:8888"
+        },
+        "bankId": {
+          "type": "string",
+          "title": "Bank ID",
+          "description": "所有 agent 共享的 bank，用 tags 做隔离",
+          "default": "eason"
+        },
+        "userId": {
+          "type": "string",
+          "title": "用户标识",
+          "description": "自动作为 tag 注入 retain（短标签格式，如 eason）",
+          "default": "eason"
+        },
+        "retainTags": {
+          "type": "array",
+          "title": "额外固定 tags",
+          "description": "每次 retain 自动附加的 tags（agent 和 user 标识已自动包含）",
+          "default": []
+        },
+        "retainTools": {
+          "type": "boolean",
+          "title": "同步工具调用内容",
+          "default": false
+        },
+        "recallTypes": {
+          "type": "array",
+          "title": "Recall 记忆类型过滤",
+          "description": "recall 时只返回这些 fact_type（如 observation, experience, world）",
+          "default": ["observation"]
+        },
+        "recallMaxTokens": {
+          "type": "number",
+          "title": "Recall 最大 token 数",
+          "description": "recall 查询返回的最大 token 预算",
+          "default": 2048
+        }
+      }
+    }
+  }
+}

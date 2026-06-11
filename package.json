@@ -1,0 +1,6 @@
+{
+  "name": "hana-hindsight",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Hindsight memory plugin for OpenHanako"
+}
